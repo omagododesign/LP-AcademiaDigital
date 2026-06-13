@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Prático: Landing Pages com I.A. | Academia Digital & O Mago do Design</title>
+    <meta name="description" content="Aprenda a criar Landing Pages do zero com ChatGPT e Google Gemini. Curso 100% prático presencial em Curitiba.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Animate.css for hero animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        magopurple: '#8b5cf6',
+                        magoblue: '#3b82f6',
+                        darkbg: '#0f172a',
+                        cardbg: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #8b5cf6, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-gradient:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.6);
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .glass-panel:hover {
+            transform: translateY(-5px);
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.2);
+        }
+        
+        /* Floating Blobs Animation */
+        @keyframes float {
+            0% { transform: translateY(0px) translateX(0px); }
+            33% { transform: translateY(-30px) translateX(20px); }
+            66% { transform: translateY(15px) translateX(-20px); }
+            100% { transform: translateY(0px) translateX(0px); }
+        }
+        .animate-blob {
+            animation: float 10s ease-in-out infinite;
+        }
+        .animation-delay-2000 { animation-delay: 2s; }
+        
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Countdown Boxes */
+        .countdown-box {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-magopurple selection:text-white">
+
+    <!-- Sticky Promo Banner -->
+    <div class="fixed top-0 left-0 w-full z-50 bg-gradient-to-r from-gray-900 via-magopurple to-gray-900 border-b border-white/10 shadow-lg shadow-magopurple/20">
+        <div class="container mx-auto px-4 py-2 flex flex-col md:flex-row items-center justify-center md:justify-between text-sm md:text-base gap-2">
+            <div class="font-bold text-center md:text-left flex items-center gap-2">
+                <span class="animate-pulse">🔥</span> 
+                <span>Lote Promocional encerra neste Domingo às 22h!</span>
+            </div>
+            <div id="sticky-countdown" class="flex gap-2 font-mono font-bold text-center justify-center items-center">
+                <span class="bg-black/50 px-2 py-1 rounded text-white sticky-d">--d</span>
+                <span class="bg-black/50 px-2 py-1 rounded text-white sticky-h">--h</span>
+                <span class="bg-black/50 px-2 py-1 rounded text-white sticky-m">--m</span>
+                <span class="bg-black/50 px-2 py-1 rounded text-magoblue sticky-s">--s</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Background Blobs -->
+        <div class="absolute top-0 left-1/2 w-full max-w-7xl -translate-x-1/2 h-full overflow-hidden -z-10 pointer-events-none">
+            <div class="absolute top-0 left-1/4 w-72 md:w-96 h-72 md:h-96 bg-magopurple rounded-full mix-blend-screen filter blur-[100px] opacity-30 animate-blob"></div>
+            <div class="absolute top-1/4 right-1/4 w-72 md:w-96 h-72 md:h-96 bg-magoblue rounded-full mix-blend-screen filter blur-[100px] opacity-30 animate-blob animation-delay-2000"></div>
+        </div>
+
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <!-- Parceiros -->
+            <div class="flex justify-center items-center gap-4 md:gap-6 mb-8 animate__animated animate__fadeInDown">
+                <a href="https://marketingdigitalavancado.com.br/" target="_blank" class="text-xs md:text-sm font-bold tracking-widest uppercase text-gray-400 hover:text-white transition">Academia Digital</a>
+                <span class="text-magopurple font-bold text-xl">×</span>
+                <a href="https://www.instagram.com/omagododesign/" target="_blank" class="text-xs md:text-sm font-bold tracking-widest uppercase text-gray-400 hover:text-white transition">O Mago do Design</a>
+            </div>
+            
+            <div class="inline-block py-1.5 px-4 rounded-full bg-magopurple/10 text-magoblue text-xs md:text-sm font-semibold mb-6 border border-magoblue/30 animate__animated animate__fadeInUp animate__delay-1s backdrop-blur-sm">
+                📍 Presencial em Curitiba • 100% Prático • 6h de Duração
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight animate__animated animate__zoomIn">
+                Crie Landing Pages do Zero <br class="hidden lg:block">
+                com <span class="gradient-text">Inteligência Artificial</span>
+            </h1>
+            
+            <p class="mt-4 max-w-3xl text-lg md:text-xl text-gray-300 mx-auto mb-10 leading-relaxed animate__animated animate__fadeIn animate__delay-1s">
+                Aprenda a utilizar o <strong class="text-white">ChatGPT</strong> e <strong class="text-white">Google Gemini</strong> como seus assistentes para planejar, escrever e colocar no ar uma página de alta conversão. Pense em formato projeto e tire suas ideias do papel.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 animate__animated animate__fadeInUp animate__delay-1s">
+                <a href="https://chat.whatsapp.com/DuGofhElIBbGKqrZCq3AfW" target="_blank" class="btn-gradient w-full sm:w-auto px-8 py-4 rounded-xl text-white font-bold text-lg flex items-center justify-center gap-3">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                    Entrar no Grupo de Interessados
+                </a>
+            </div>
+            <p class="mt-4 text-sm text-gray-400 max-w-md mx-auto animate__animated animate__fadeIn animate__delay-2s">
+                As datas oficiais serão decididas no grupo. Vagas presenciais estritamente limitadas para garantir suporte prático.
+            </p>
+        </div>
+    </header>
+
+    <!-- What you'll learn -->
+    <section class="py-20 bg-cardbg/50 relative">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">O que você vai aprender na prática?</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Um método passo a passo: do zero até a página publicada na internet.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-panel p-8 rounded-2xl reveal group">
+                    <div class="w-14 h-14 bg-magopurple/20 rounded-xl flex items-center justify-center mb-6 text-magopurple group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Pensamento em Projeto</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Aprenda a organizar ideias. Como estruturar o projeto de uma Landing Page do zero, definindo objetivos e público-alvo antes de criar.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-panel p-8 rounded-2xl reveal group" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-blue-500/20 rounded-xl flex items-center justify-center mb-6 text-blue-500 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Escopo e Conteúdo</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Use o ChatGPT para gerar a copy perfeita. Defina gatilhos, blocos de conteúdo e a estrutura narrativa que converte visitantes em clientes.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-panel p-8 rounded-2xl reveal group" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-pink-500/20 rounded-xl flex items-center justify-center mb-6 text-pink-500 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Prototipação com I.A.</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Com o conteúdo pronto, utilizaremos o Google Gemini e outras ferramentas para desenhar e codificar (sem dor de cabeça) o visual da página.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-panel p-8 rounded-2xl reveal group" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 bg-green-500/20 rounded-xl flex items-center justify-center mb-6 text-green-500 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Servidor Gratuito</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Você vai sair com a página no ar! Passo a passo definitivo para subir o seu projeto finalizado em um servidor gratuito.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendar Options -->
+    <section class="py-20 relative">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Escolha a Melhor Data</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg">Os interessados deverão votar na melhor opção no grupo do WhatsApp. A que tiver mais votos será a oficial.</p>
+            </div>
+
+            <div class="flex flex-col gap-6 max-w-4xl mx-auto">
+                <!-- Option 1 -->
+                <div class="glass-panel p-6 md:p-8 rounded-2xl border-l-4 border-l-magopurple reveal flex flex-col md:flex-row items-center gap-6 md:gap-8 group">
+                    <div class="flex-shrink-0 w-14 h-14 bg-gray-800 group-hover:bg-magopurple/20 rounded-full flex items-center justify-center text-gray-400 group-hover:text-magopurple transition-colors">
+                        <!-- Ícone de Sol -->
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    </div>
+                    
+                    <div class="md:w-1/3 flex flex-col items-center md:items-start text-center md:text-left w-full">
+                        <h3 class="text-sm text-gray-500 font-bold mb-1 uppercase tracking-wider">Opção 1</h3>
+                        <div class="text-xl font-bold text-white">Segunda & Quarta</div>
+                        <div class="text-magopurple font-mono mt-1 font-semibold">13/07 e 15/07</div>
+                    </div>
+                    
+                    <div class="md:w-2/3 w-full">
+                        <div class="flex justify-between text-xs text-gray-600 mb-2 font-mono px-2">
+                            <span>08h</span><span>12h</span><span>16h</span><span>20h</span><span>22h</span>
+                        </div>
+                        <div class="w-full h-8 bg-black/50 border border-gray-700/50 rounded-full relative overflow-hidden">
+                            <!-- Barra de Duração (Manhã) -->
+                            <div class="absolute h-full bg-gradient-to-r from-magopurple to-blue-500 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(139,92,246,0.4)]" style="left: 7%; width: 22%;">
+                                <span class="text-xs font-bold text-white drop-shadow-md">09h às 12h</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400 text-center md:text-left mt-2">Duração: 3 horas/dia (Manhã)</p>
+                    </div>
+                </div>
+
+                <!-- Option 2 -->
+                <div class="glass-panel p-6 md:p-8 rounded-2xl border-l-4 border-l-magoblue reveal flex flex-col md:flex-row items-center gap-6 md:gap-8 group" style="transition-delay: 100ms;">
+                    <div class="flex-shrink-0 w-14 h-14 bg-gray-800 group-hover:bg-magoblue/20 rounded-full flex items-center justify-center text-gray-400 group-hover:text-magoblue transition-colors">
+                        <!-- Ícone de Lua/Noite -->
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </div>
+                    
+                    <div class="md:w-1/3 flex flex-col items-center md:items-start text-center md:text-left w-full">
+                        <h3 class="text-sm text-gray-500 font-bold mb-1 uppercase tracking-wider">Opção 2</h3>
+                        <div class="text-xl font-bold text-white">Segunda & Quarta</div>
+                        <div class="text-magoblue font-mono mt-1 font-semibold">13/07 e 15/07</div>
+                    </div>
+                    
+                    <div class="md:w-2/3 w-full">
+                        <div class="flex justify-between text-xs text-gray-600 mb-2 font-mono px-2">
+                            <span>08h</span><span>12h</span><span>16h</span><span>20h</span><span>22h</span>
+                        </div>
+                        <div class="w-full h-8 bg-black/50 border border-gray-700/50 rounded-full relative overflow-hidden">
+                            <!-- Barra de Duração (Noite) -->
+                            <div class="absolute h-full bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(59,130,246,0.4)]" style="left: 78%; width: 22%;">
+                                <span class="text-xs font-bold text-white drop-shadow-md">19h às 22h</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400 text-center md:text-left mt-2">Duração: 3 horas/dia (Noite)</p>
+                    </div>
+                </div>
+
+                <!-- Option 3 -->
+                <div class="glass-panel p-6 md:p-8 rounded-2xl border-l-4 border-l-pink-500 reveal flex flex-col md:flex-row items-center gap-6 md:gap-8 group" style="transition-delay: 200ms;">
+                    <div class="flex-shrink-0 w-14 h-14 bg-gray-800 group-hover:bg-pink-500/20 rounded-full flex items-center justify-center text-gray-400 group-hover:text-pink-500 transition-colors">
+                        <!-- Ícone de Ampulheta -->
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h16v2a6 6 0 01-6 6 6 6 0 016 6v2H4v-2a6 6 0 016-6 6 6 0 01-6-6V4z"></path></svg>
+                    </div>
+                    
+                    <div class="md:w-1/3 flex flex-col items-center md:items-start text-center md:text-left w-full">
+                        <h3 class="text-sm text-gray-500 font-bold mb-1 uppercase tracking-wider">Opção 3</h3>
+                        <div class="text-xl font-bold text-white">Sábado (Intensivo)</div>
+                        <div class="text-pink-500 font-mono mt-1 font-semibold">18/07</div>
+                    </div>
+                    
+                    <div class="md:w-2/3 w-full">
+                        <div class="flex justify-between text-xs text-gray-600 mb-2 font-mono px-2">
+                            <span>08h</span><span>12h</span><span>16h</span><span>20h</span><span>22h</span>
+                        </div>
+                        <div class="w-full h-8 bg-black/50 border border-gray-700/50 rounded-full relative overflow-hidden">
+                            <!-- Barra de Duração (Integral) -->
+                            <div class="absolute h-full bg-gradient-to-r from-pink-500 to-rose-600 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.4)]" style="left: 7%; width: 50%;">
+                                <span class="text-xs font-bold text-white drop-shadow-md">09h às 16h</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400 text-center md:text-left mt-2">Duração: 6 horas (Integral com pausa para almoço)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-10 reveal">
+                 <a href="https://chat.whatsapp.com/DuGofhElIBbGKqrZCq3AfW" target="_blank" class="text-magopurple hover:text-white transition font-semibold text-lg border-b border-magopurple hover:border-white pb-1">
+                    👉 Quero entrar no grupo para votar
+                 </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Section -->
+    <section class="py-24 bg-cardbg relative overflow-hidden" id="investimento">
+        <!-- Decoration -->
+        <div class="absolute top-0 right-0 w-full h-px bg-gradient-to-r from-transparent via-magopurple to-transparent opacity-50"></div>
+        <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-magoblue to-transparent opacity-50"></div>
+
+        <div class="container mx-auto px-4 md:px-6 relative z-10">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Investimento Único</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto text-lg mb-8">Aproveite os valores de primeiro lote. As vagas são reduzidas para manter a qualidade do suporte presencial.</p>
+                
+                <!-- Main Countdown -->
+                <div class="inline-block border border-magopurple/30 bg-black/40 rounded-2xl p-6 backdrop-blur-md mb-10 shadow-[0_0_30px_rgba(139,92,246,0.15)]">
+                    <p class="text-magopurple font-semibold mb-4 uppercase tracking-widest text-sm">Preços de 1º Lote encerram em:</p>
+                    <div id="main-countdown" class="flex gap-4 md:gap-8 justify-center">
+                        <div class="flex flex-col items-center">
+                            <span class="text-3xl md:text-5xl font-bold font-mono text-white countdown-box px-4 py-3 rounded-xl sticky-d">--</span>
+                            <span class="text-xs text-gray-500 uppercase mt-2 font-bold tracking-wider">Dias</span>
+                        </div>
+                        <div class="text-3xl md:text-5xl font-bold text-gray-700 self-start mt-2">:</div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-3xl md:text-5xl font-bold font-mono text-white countdown-box px-4 py-3 rounded-xl sticky-h">--</span>
+                            <span class="text-xs text-gray-500 uppercase mt-2 font-bold tracking-wider">Horas</span>
+                        </div>
+                        <div class="text-3xl md:text-5xl font-bold text-gray-700 self-start mt-2">:</div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-3xl md:text-5xl font-bold font-mono text-white countdown-box px-4 py-3 rounded-xl sticky-m">--</span>
+                            <span class="text-xs text-gray-500 uppercase mt-2 font-bold tracking-wider">Min</span>
+                        </div>
+                        <div class="text-3xl md:text-5xl font-bold text-gray-700 self-start mt-2">:</div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-3xl md:text-5xl font-bold font-mono text-magoblue countdown-box px-4 py-3 rounded-xl sticky-s shadow-[0_0_15px_rgba(59,130,246,0.5)]">--</span>
+                            <span class="text-xs text-gray-500 uppercase mt-2 font-bold tracking-wider">Seg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Cards -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Novos Alunos -->
+                <div class="glass-panel p-8 md:p-10 rounded-3xl reveal flex flex-col h-full border border-gray-700">
+                    <h3 class="text-2xl font-bold mb-2">Novos Alunos</h3>
+                    <p class="text-gray-400 mb-8 min-h-[48px]">Para quem deseja entrar no mundo do design e tecnologia com o pé direito.</p>
+                    
+                    <div class="mb-8 flex-grow">
+                        <div class="flex items-end gap-2 mb-2">
+                            <span class="text-sm text-gray-500 line-through font-bold">R$ 797</span>
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl md:text-5xl font-extrabold text-white">R$ 500</span>
+                            <span class="text-gray-400 font-medium">no PIX</span>
+                        </div>
+                        <p class="text-gray-500 mt-3 font-medium">ou <strong class="text-gray-300">R$ 550,00</strong> em até 2x no cartão</p>
+                    </div>
+
+                    <a href="https://chat.whatsapp.com/DuGofhElIBbGKqrZCq3AfW" target="_blank" class="block w-full py-4 text-center rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold transition border border-gray-600 hover:border-gray-400">
+                        Quero Minha Vaga
+                    </a>
+                </div>
+
+                <!-- Ex-Alunos (Destaque) -->
+                <div class="glass-panel p-8 md:p-10 rounded-3xl reveal flex flex-col h-full border-2 border-magopurple shadow-[0_0_40px_rgba(139,92,246,0.2)] transform md:-translate-y-4 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-magopurple rounded-full mix-blend-overlay filter blur-[60px] opacity-30 group-hover:opacity-50 transition duration-500"></div>
+                    
+                    <div class="absolute top-0 right-0 bg-magopurple text-white text-xs font-bold px-4 py-2 rounded-bl-xl uppercase tracking-widest shadow-md">
+                        Especial
+                    </div>
+
+                    <h3 class="text-2xl font-bold mb-2">Já Alunos</h3>
+                    <p class="text-gray-400 mb-8 min-h-[48px]">Valor exclusivo para alunos da Academia Digital ou O Mago do Design.</p>
+                    
+                    <div class="mb-8 flex-grow">
+                        <div class="flex items-end gap-2 mb-2">
+                            <span class="text-sm text-gray-500 line-through font-bold">R$ 797</span>
+                        </div>
+                        <div class="flex items-baseline gap-2 text-magopurple">
+                            <span class="text-4xl md:text-5xl font-extrabold">R$ 300</span>
+                            <span class="text-magopurple/70 font-medium">no PIX</span>
+                        </div>
+                        <p class="text-gray-500 mt-3 font-medium">ou <strong class="text-gray-300">R$ 350,00</strong> em até 2x no cartão</p>
+                    </div>
+
+                    <a href="https://chat.whatsapp.com/DuGofhElIBbGKqrZCq3AfW" target="_blank" class="block w-full py-4 text-center rounded-xl btn-gradient text-white font-bold text-lg shadow-lg">
+                        Garantir Desconto
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logistics Section -->
+    <section class="py-20 relative bg-darkbg">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col lg:flex-row gap-12 items-center max-w-6xl mx-auto">
+                <div class="lg:w-1/2 reveal">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-8">Informações Importantes</h2>
+                    
+                    <ul class="space-y-8">
+                        <li class="flex gap-4 items-start group">
+                            <div class="flex-shrink-0 w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-gray-300 group-hover:bg-magopurple group-hover:text-white transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Local Presencial</h4>
+                                <p class="text-gray-400">Auditório da Talken English School.<br>Av. dos Estados, Curitiba - PR.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start group">
+                            <div class="flex-shrink-0 w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-gray-300 group-hover:bg-magoblue group-hover:text-white transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1 text-red-400">Não Haverá Live</h4>
+                                <p class="text-gray-400">Para garantir o foco, <strong class="text-white">não haverá transmissão ao vivo</strong>. Porém, o conteúdo será gravado e disponibilizado para quem se inscrever.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4 items-start group">
+                            <div class="flex-shrink-0 w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-gray-300 group-hover:bg-green-500 group-hover:text-white transition-colors">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Pré-Requisitos</h4>
+                                <p class="text-gray-400">Levar seu próprio notebook. Ter contas criadas (podem ser as gratuitas) no <strong class="text-white">ChatGPT</strong> e <strong class="text-white">Google Gemini</strong>.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="lg:w-1/2 w-full reveal" style="transition-delay: 200ms;">
+                    <div class="glass-panel p-8 md:p-10 rounded-3xl text-center border border-gray-700">
+                        <div class="w-16 h-16 bg-green-500/10 rounded-full flex items-center justify-center text-green-500 mx-auto mb-6">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Ainda com Dúvidas?</h3>
+                        <p class="text-gray-400 mb-8">Fale diretamente com nossa equipe de suporte pelo WhatsApp.</p>
+                        <a href="https://wa.me/5541998244151" target="_blank" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#25D366] hover:bg-[#128C7E] text-white font-bold rounded-xl transition-colors shadow-lg shadow-green-900/50 w-full sm:w-auto">
+                            Chamar no WhatsApp
+                            <span class="text-sm font-normal bg-black/20 px-2 py-1 rounded">41 9 9824-4151</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-black border-t border-white/10 text-center text-gray-500 text-sm">
+        <div class="container mx-auto px-4">
+            <p>© 2026 Academia Digital & O Mago do Design. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Scroll Reveal Animation Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Animate only once
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(element => {
+                observer.observe(element);
+            });
+        });
+
+        // 2. Countdown Timer Logic (Next Sunday at 22:00 BRT)
+        function getNextSunday22h() {
+            const now = new Date();
+            // Create a date object for the current time, but adjust to BRT roughly for calculation if needed, 
+            // relying on system time is fine if users are mostly in Brazil. 
+            // We calculate days until next Sunday (0).
+            const dayOfWeek = now.getDay();
+            
+            // If today is Sunday and it's past 22h, next Sunday is 7 days away.
+            let daysUntilSunday = (7 - dayOfWeek) % 7;
+            if (dayOfWeek === 0 && now.getHours() >= 22) {
+                daysUntilSunday = 7;
+            }
+
+            const targetDate = new Date(
+                now.getFullYear(), 
+                now.getMonth(), 
+                now.getDate() + daysUntilSunday, 
+                22, 0, 0
+            );
+            
+            return targetDate.getTime();
+        }
+
+        const countDownDate = getNextSunday22h();
+
+        // Update the count down every 1 second
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+
+            // Time calculations for days, hours, minutes and seconds
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Format numbers to always have 2 digits
+            const fDays = days < 10 ? "0" + days : days;
+            const fHours = hours < 10 ? "0" + hours : hours;
+            const fMinutes = minutes < 10 ? "0" + minutes : minutes;
+            const fSeconds = seconds < 10 ? "0" + seconds : seconds;
+
+            // Update DOM Elements for both Sticky Banner and Main Section
+            document.querySelectorAll('.sticky-d').forEach(el => el.innerHTML = fDays + (el.classList.contains('countdown-box') ? '' : 'd'));
+            document.querySelectorAll('.sticky-h').forEach(el => el.innerHTML = fHours + (el.classList.contains('countdown-box') ? '' : 'h'));
+            document.querySelectorAll('.sticky-m').forEach(el => el.innerHTML = fMinutes + (el.classList.contains('countdown-box') ? '' : 'm'));
+            document.querySelectorAll('.sticky-s').forEach(el => el.innerHTML = fSeconds + (el.classList.contains('countdown-box') ? '' : 's'));
+
+            // If the count down is finished, write some text
+            if (distance < 0) {
+                clearInterval(x);
+                document.querySelectorAll('.sticky-d, .sticky-h, .sticky-m, .sticky-s').forEach(el => {
+                    el.innerHTML = "00";
+                });
+                // Optional: Change text to say "Promocão Encerrada"
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
